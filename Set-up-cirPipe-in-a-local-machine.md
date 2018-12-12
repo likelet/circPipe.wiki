@@ -1,0 +1,1 @@
+# Set up [cirPipe](https://github.com/likelet/cirPipe) in a local machine
