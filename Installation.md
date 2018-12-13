@@ -1,83 +1,84 @@
-To run cirPipe you will need to install Nextflow , several dependent software and some additional tools.You can install these software following the directions below.
-# Install with `Conda`
-Get Fastp
-```
-#note: the fastp version in bioconda may be not the latest.
-conda install -c bioconda fastp
-```
-Get CIRCexplorer2
-```
-conda install CIRCexplorer2
-```
-Get Bowtie2
-```
-conda install bowtie2
+# Installation 
+> Adjusted from nf-core
+
+## 1) Install NextFlow
+Nextflow runs on most POSIX systems (Linux, Mac OSX etc). It can be installed by running the following commands:
+
+```bash
+# Make sure that Java v8+ is installed:
+java -version
+
+# Install Nextflow
+curl -fsSL get.nextflow.io | bash
+
+# Add Nextflow binary to your PATH:
+mv nextflow ~/bin/
+# OR system-wide installation:
+# sudo mv nextflow /usr/local/bin
 ```
 
-Get Find_circ
-```
-#note:find_circ needs Python 2.7
-conda create -n tools_in_python2 python=2.7
-```
-Get Mapsplice
-```
-#note: Segemehl needs python 3.6 
-conda create -n tools_in_python3 python=3.6
-source activate tools_in_python3
-conda install mapsplice
-source deactivate
+See [nextflow.io](https://www.nextflow.io/) for further instructions on how to install and configure Nextflow.
+
+## 2) Install the pipeline  
+
+#### 2.1) Development  
+
+The whole pipeline is hosted in github. To install, you'll need to download and transfer the pipeline files manually:
+
+```bash
+mkdir -p ~/my-pipelines/
+git clone https://github.com/likelet/cirPipe.git 
+cd ~/my_data/
+nextflow run ~/my-pipelines/circPipe
 ```
 
-Get Segemehl
-```
-#note: Segemehl needs python 3.6 
-conda create -n tools_in_python3 python=3.6
-source activate tools_in_python3
-conda install segemehl
-source deactivate
+To stop nextflow from looking for updates online, you can tell it to run in offline mode by specifying the following environment variable in your ~/.bashrc file:
+
+```bash
+export NXF_OFFLINE='TRUE'
 ```
 
-# Installation
-Get Fastp
-```
-download binary (only for Linux systems, http://opengene.org/fastp/fastp)
-# this binary was compiled on CentOS, and tested on CentOS/Ubuntu
-wget http://opengene.org/fastp/fastp
-chmod a+x ./fastp
+#### 2.2) Development
 
-compile from source
-# get source (you can also use browser to download from master or releases)
-git clone https://github.com/OpenGene/fastp.git
-# build
-cd fastp
-make
-# Install
-sudo make install
-```
+If you would like to make changes to the pipeline, it's best to make a fork on GitHub and then clone the files. Once cloned you can run the pipeline directly as above.
 
-Get STAR
-```
-# Get latest STAR source from releases
-wget https://github.com/alexdobin/STAR/archive/2.6.0a.tar.gz
-tar -xzf 2.6.0a.tar.gz
-cd STAR-2.6.0a
-# Get STAR source using github
-git clone https://github.com/alexdobin/STAR.git
-```
 
-Get BWA
-```
-git clone https://github.com/lh3/bwa.git
+## 3) Pipeline configuration
+By default, the pipeline runs with the `standard` configuration profile. This uses a number of sensible defaults for process requirements and is suitable for running on a simple (if powerful!) basic server. You can see this configuration in [`conf/base.config`](../conf/base.config).
+
+Be warned of two important points about this default configuration:
+
+1. The default profile uses the `local` executor
+    * All jobs are run in the login session. If you're using a simple server, this may be fine. If you're using a compute cluster, this is bad as all jobs will run on the head node.
+    * See the [nextflow docs](https://www.nextflow.io/docs/latest/executor.html) for information about running with other hardware backends. Most job scheduler systems are natively supported.
+2. Nextflow will expect all software to be installed and available on the `PATH`
+
+#### 3.1) Software deps: Docker
+First, install docker on your system: [Docker Installation Instructions](https://docs.docker.com/engine/installation/)
+
+Then, running the pipeline with the option `-profile standard,docker` tells Nextflow to enable Docker for this run. An image containing all of the software requirements will be automatically fetched and used from dockerhub (https://hub.docker.com/r/likelet/cirpipe/).
+
+#### 3.1) Software deps: Singularity
+If you're not able to use Docker then [Singularity](http://singularity.lbl.gov/) is a great alternative.
+The process is very similar: running the pipeline with the option `-profile standard,singularity` tells Nextflow to enable singularity for this run. An image containing all of the software requirements will be automatically fetched and used from singularity hub.
+
+If running offline with Singularity, you'll need to download and transfer the Singularity image first:
+
+```bash
+singularity pull --name circPipe.simg shub://likelet/cirpipe
 ```
 
-Get CIRI
+Once transferred, use `-with-singularity` and specify the path to the image file:
+
+```bash
+nextflow run /path/to/circPipe -with-singularity circPipe.simg
 ```
-wget http://sourceforge.net/projects/ciri/files/CIRI-full/CIRI-full_v2.0.zip
-unzip CIRI-full_v2.0.zip 
-```
-Get Find_circ
-```
-pip install pysam
-pip install numpy
-git clone http://github.com/marvin-jens/find_circ.git
-```
+
+Remember to pull updated versions of the singularity image if you update the pipeline.
+
+
+#### 3.2) Software deps: conda
+If you're not able to use Docker _or_ Singularity, you can instead use conda to manage the software requirements.
+This is slower and less reproducible than the above, but is still better than having to install all requirements yourself!
+The pipeline ships with a conda environment file and nextflow has built-in support for this.
+To use it first ensure that you have conda installed (we recommend [miniconda](https://conda.io/miniconda.html)), then follow the same pattern as above and use the flag `-profile standard,conda`
