@@ -123,5 +123,5 @@ specify which group to compare in your differential expression analysis
 
 * `--otherTools`  
     
-    path to the in house sripts
+    path to the in house scripts
  
