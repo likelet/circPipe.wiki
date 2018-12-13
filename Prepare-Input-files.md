@@ -3,6 +3,6 @@ To use this pipeline, users should prepare the raw read sequences with or withou
 
 To use the five kinds of software and annotation, users should choose an appropriate reference index as one of the input files. If users don't provide a specific index file, the pipeline will use Hg19 index file by default.
 
-For the step of data analysis, users should provide `design.txt` as a design file and `compare.txt` as a compare file.
+For the step of differential gene expression analysis, users should provide `design.txt` as a design file and `compare.txt` as a compare file.
 
 The parameters of each input file are described in the section of `Parameters` in detail, users can refer to that section and choose the input files as their specific needs. 
