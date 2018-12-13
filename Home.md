@@ -10,7 +10,8 @@ This wiki includes several tutorials, but we recommend to get start with the How
 ### Workflows 
 
 Our Pipeline Steps are showed in the below chart.
-The pipeline allows you to choose between running either replicates or without replicates.Choose between workflows by using `--without_replicate` or not(default) .  
+CircPipe allows you to run arbitrary pipelines among five pipelines.
+Choose between workflows by using `--selectTools` or not(default) . 
 
 | Step                                         | Pipeline One     | Pipeline Two          | Pipeline Three        | Pipeline Four         | Pipeline Five      
 |----------------------------------------------|------------------|-----------------------|-----------------------|-----------------------|-----------------------|
