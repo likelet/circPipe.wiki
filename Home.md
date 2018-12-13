@@ -7,7 +7,7 @@ Please be sure that you have all dependencies software or tools preinstalled in 
 This wiki includes several tutorials, but we recommend to get start with the How to run cirPipe tutorial. This tutorial will explain how to set the parameters in the nextflow.config file, and describe the files that will be produced in output, while at this page you can know more about How to read the logs. 
 
 
-### 
+### Workflows 
 
 Our Pipeline Steps are showed in the below chart.
 The pipeline allows you to choose between running either replicates or without replicates.Choose between workflows by using `--without_replicate` or not(default) .  
