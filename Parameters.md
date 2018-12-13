@@ -1,29 +1,4 @@
 # Parameters 
-### Input file  
-
-* `design.txt`  
-sampleInfor presents the experimental design of your data set, it is just like a design file of `DESeq2` and `EdgeR` input.  
-
-        Sample	Type
-        P1003NA	N
-        P1003TA	T
-        P1162NA	N
-        P1162TA	T
-        P1408NA	N
-        P1408TA	T
-        P1527NA	N
-        
-* `compare.txt`
-specify which group to compare in your differential expression analysis 
-        
-        T_vs_N
-       
-    `T` and `N` are the identical strings as the `Type` column in `design.txt`.
-
-
-### command parameters 
-
-
 
 * `--reads`  
     
