@@ -18,7 +18,7 @@ specify which group to compare in your differential expression analysis
         
         T_vs_N
        
-`T` and `N` are the identical strings as the `Type` column in `design.txt`.
+    `T` and `N` are the identical strings as the `Type` column in `design.txt`.
 
 
 ### command parameters 
@@ -29,6 +29,34 @@ specify which group to compare in your differential expression analysis
     
     suffix of your raw reads file. For example, `*_{1,2}.fq.gz` for paired end reads file `sampleA_1.fq.gz` and `sampleA_2.fq.gz `  
     
+* `--readssingleEnd`  
+    
+    suffix of your raw reads file. For example, `*.fq.gz` for single end reads file `sampleA.fq.gz` and `sampleB.fq.gz `  
+    
+* `--outdir`  
+    
+    path to the result output directory  
+
+* `--starindex`  
+    
+    path to the STAR index directory
+
+* `--segindex`  
+    
+    path to the Segemehl index directory
+
+* `--bowtie2index`  
+    
+    path to the Bowtie2 index directory
+
+* `--bowtieindex`  
+    
+    path to the Bowtie index directory
+
+* `--bwaindex`  
+    
+    path to the BWA index directory
+
 * `--designfile`  
     
     design file  
@@ -37,24 +65,63 @@ specify which group to compare in your differential expression analysis
     
     compare file 
     
-* `--gene_gtf`  
+* `--gtffile`  
     
-    gtf file for building your STAR index 
+    gtf file for building your STAR index, running CIRI and Mapsplice, running annotation. For example, `gencode.v25.annotation.gtf`.
+
+* `--genomefile`  
+    
+    whole genome reference sequence in `.fa` format for running CIRCexplorer2, CIRI, Segemehl, Find_circ.
+
+* `--annotationfile`  
+    
+    annotation file of genome in `.txt` format for running CIRCexplorer2. For example, `hg38_gencode.txt`. 
+
+* `--bedfile`  
+    
+    annotation file of genome in `.bed` format for running CIRCexplorer2. For example, `gencode.v25.annotation.bed`. 
+
+* `--refmapsplice`  
+    
+    path to the reference files for Mapsplice directory
+
+* `--refdir`  
+    
+    path to the directory including all reference genome files
 
 * `--singleEnd`  
     
     `true` when using a single End reads input, default `false` 
 
-* `--strand`  
+* `--separate`  
     
-    `true` when using strand specific library , default `false` 
+    `true` when each selected pipelines producing its own results, default `true` 
      
-* `--skip_qc`   
+* `--merge`   
 
-    set `ture` if you are going to skip qc step 
+    `true` when all results produced by selected pipelines merge together, default `true` 
     
-* `--without_replicate`   
+* `--ciridir`  
+    
+    path to the CIRI scripts
 
-    set `ture` if your have no biological replicate.       
-    *note: for no replicate mode, the compare file should be directly specified as `SampleName_vs_SampleName` have just been trimmed by `read` suffix string *  
+* `--find_circdir`  
+    
+    path to the Find_circ scripts
+
+* `--mapsdir`  
+    
+    path to the Mapsplice scripts
+
+* `--condadir`  
+    
+    path to the environment of python3.6 built by conda
+
+* `--conda2dir`  
+    
+    path to the environment of python2.7 built by conda
+
+* `--otherTools`  
+    
+    path to the in house sripts
  
