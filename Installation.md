@@ -1,6 +1,17 @@
 # Installation 
 > Adjusted from nf-core
 
+- [Installation](#installation)
+  * [1) Install NextFlow](#1--install-nextflow)
+  * [2) Install the pipeline](#2--install-the-pipeline)
+      - [2.1) Development](#21--development)
+      - [2.2) Development](#22--development)
+  * [3) Pipeline configuration](#3--pipeline-configuration)
+      - [3.1) Software deps: Docker](#31--software-deps--docker)
+      - [3.2) Software deps: Singularity](#32--software-deps--singularity)
+      - [3.3) Software deps: conda](#33--software-deps--conda) 
+
+
 ## 1) Install NextFlow
 Nextflow runs on most POSIX systems (Linux, Mac OSX etc). It can be installed by running the following commands:
 
