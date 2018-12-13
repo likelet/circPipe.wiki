@@ -1,1 +1,2 @@
 # Prepare Input files 
+To use this pipeline, users should prepare the raw read sequences in fastq format first. In addition, we recommend our users to use the paired-end sequences and the sequencing depth should be more than 70M. The length of the reads should be longer than 50bp, and longer than 100bp is the best. T
