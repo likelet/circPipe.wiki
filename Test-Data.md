@@ -7,39 +7,49 @@ NOTE: A full packaged test data set can be downloaded from http://cancerbio.info
 
 
 ```
-├── design.file
-├── Fastq
-│   ├── Normal_sample1_1.fastq.gz
-│   ├── Normal_sample1_2.fastq.gz
-│   ├── Normal_sample2_1.fastq.gz
-│   ├── Normal_sample2_2.fastq.gz
-│   ├── Normal_sample3_1.fastq.gz
-│   ├── Normal_sample3_2.fastq.gz
-│   ├── Normal_sample4_1.fastq.gz
-│   ├── Normal_sample4_2.fastq.gz
-│   ├── Normal_sample5_1.fastq.gz
-│   ├── Normal_sample5_2.fastq.gz
-│   ├── Tumor_sample1_1.fastq.gz
-│   ├── Tumor_sample1_2.fastq.gz
-│   ├── Tumor_sample2_1.fastq.gz
-│   ├── Tumor_sample2_2.fastq.gz
-│   ├── Tumor_sample3_1.fastq.gz
-│   ├── Tumor_sample3_2.fastq.gz
-│   ├── Tumor_sample4_1.fastq.gz
-│   ├── Tumor_sample4_2.fastq.gz
-│   ├── Tumor_sample5_1.fastq.gz
-│   └── Tumor_sample5_2.fastq.gz
-└── Genome
-    ├── chr22.fa
-    └── gencode_chr22.v25.annotation.gtf
+			├── design.file
+			├── Fastq
+			│   ├── Normal_sample1_1.fastq.gz
+			│   ├── Normal_sample1_2.fastq.gz
+			│   ├── Normal_sample2_1.fastq.gz
+			│   ├── Normal_sample2_2.fastq.gz
+			│   ├── Normal_sample3_1.fastq.gz
+			│   ├── Normal_sample3_2.fastq.gz
+			│   ├── Normal_sample4_1.fastq.gz
+			│   ├── Normal_sample4_2.fastq.gz
+			│   ├── Normal_sample5_1.fastq.gz
+			│   ├── Normal_sample5_2.fastq.gz
+			│   ├── Tumor_sample1_1.fastq.gz
+			│   ├── Tumor_sample1_2.fastq.gz
+			│   ├── Tumor_sample2_1.fastq.gz
+			│   ├── Tumor_sample2_2.fastq.gz
+			│   ├── Tumor_sample3_1.fastq.gz
+			│   ├── Tumor_sample3_2.fastq.gz
+			│   ├── Tumor_sample4_1.fastq.gz
+			│   ├── Tumor_sample4_2.fastq.gz
+			│   ├── Tumor_sample5_1.fastq.gz
+			│   └── Tumor_sample5_2.fastq.gz
+			└── Genome
+			    ├── chr22.fa
+			    └── gencode_chr22.v25.annotation.gtf
 
 ```  
       
 * `design.file` store the exprimental design for performing comparision   
 
 ```
-      D:dPDLSCs1,dPDLSCs2
-      u:uPDLSCs1,uPDLSCs2
+				sample_id	Type
+				Normal_sample1	Normal
+				Normal_sample2	Normal
+				Normal_sample3	Normal
+				Normal_sample4	Normal
+				Normal_sample5	Normal
+				Tumor_sample1	Tumor
+				Tumor_sample2	Tumor
+				Tumor_sample3	Tumor
+				Tumor_sample4	Tumor
+				Tumor_sample5	Tumor
+
 ```  
 * `Fastq` folder contains paired, compressed fastq files, also known as raw reads.   
 
