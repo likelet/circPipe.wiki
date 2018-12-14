@@ -4,10 +4,15 @@ Before running circPipe, users should check if all the required tools and databa
 
 Here, we will exhibit step by step the usage of circPipe using our test data in a linux system as an example.
 
-## Step 1 Download the test data set 
+## Step 1. Download the test data set 
 ```
 wegt http://cancerbio.info/pub/circpipe/testdata.tar.gz
 tar -xvzf testdata.tar.gz
 cd testdata
+```
+
+## Step 2. Get the lastest circPipe
+```
+ git clone https://github.com/likelet/circPipe.git
 ```
 
