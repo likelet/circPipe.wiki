@@ -3,18 +3,34 @@
 `Result` folder under current path(default) or output_folder set by user. A typical structure of `Result` is follows:
 
         Result/
-            ├── QC
-            │   ├── N1141_1.clean_fastqc.html
-            │   ├── N1141_2.clean_fastqc.html
-            │   ├── N1177_1.clean_fastqc.html
-            │   └── N1177_2.clean_fastqc.html
-            ├── Identified_lncRNA
-            │   ├── all_lncRNA_for_classifier.gtf
-            │   ├── final_all.fa
-            │   ├── final_all.gtf
-            │   ├── lncRNA.fa
-            │   ├── protein_coding.fa
-            │   └── protein_coding.final.gtf
+            ├── pipeline_fastp
+            │   ├── sample_fastpreport.html
+            │   └── multiqc_report.html
+            ├── pipeline_tools
+            │   ├── pipeline_star
+            │   │   └── satr_sample_Chimeric.out.junction
+            │   ├── pipeline_circexplorer2
+            │   │   ├── CIRCexplorer2_sample_circularRNA_known.txt
+            │   │   └── sample_modify_circexplorer2.candidates.bed
+            │   ├── pipeline_bwa
+            │   │   └── bwa_sample.mem.sam
+            │   ├── pipeline_ciri
+            │   │   ├── CIRI_sample.txt
+            │   │   └── sample_modify_ciri.candidates.bed
+            │   ├── pipeline_bowtie2
+            │   │   └── bowtie2_unmapped_sample.bam
+            │   ├── pipeline_find_circ
+            │   │   ├── find_circ_sample_splice_sites.bed
+            │   │   └── sample_modify_find_circ.candidates.bed
+            │   ├── pipeline_mapsplice
+            │   │   ├── sample_mapsplice.log
+            │   │   ├── sample_modify_mapsplice.candidates.bed
+            │   │   └── output_mapsplice_sample
+            │   │       ├── alignments.sam
+            │   │       └── circular_RNAs.txt
+            │   └── pipeline_segemehl
+            │       ├── segemehl_sample_splicesites.bed
+            │       └── sample_modify_segemehl.candidates.bed
             ├── LncReporter
             │   ├── Differential_Expression_analysis.csv
             │   └── Report.html
