@@ -100,3 +100,136 @@
     
     path to the in house scripts
  
+## Configuration
+As a nextflow-based analysis pipeline, CircPipe allow users edit configure file `nextflow.config` to set the index files and default file path parameters instead of typing them into the command line.
+
+To configure, please go to `params` line, and set the following information of various file locations and system environment settings
+
+```groovy
+params {
+        
+  container = 'likelet/circpipe:latest' // Container slug. Stable releases should specify release tag!
+
+  //choose the tools
+  tophat = false
+  autocirc = false
+  selectAll = false
+  separate = true
+  merge = true
+  selectTools = '1,2,3,4,5'
+
+  //the necessary reference
+  refdir = '/data1/wqj/database/reference'
+  annotationfile = "${params.refdir}/hg38_gencode.txt"
+  genomefile = "${params.refdir}/genome.fa"
+  gtffile = "${params.refdir}/gencode.v25.annotation.gtf"
+  bedfile = "${params.refdir}/gencode.v25.annotation.bed"
+  refmapsplice = "${params.refdir}/refmapsplice"
+
+  //reads files
+  reads = "./*{1,2}.fq.gz"
+  readssingleEnd = "./*.fastq.gz"
+
+  //the indexes for tools
+  starindex = "${params.refdir}/starindex"
+  segindex = "${params.refdir}/segindex/genome.idx"
+  bowtie2index = "${params.refdir}/bowtie2index"
+  bowtieindex = "${params.refdir}/bowtieindex"
+  bwaindex = "${params.refdir}/bwaindex"
+
+  //the output directory
+  outdir = './Result'
+
+  //tools directory
+  ciridir = '/home/wqj/tools/CIRI/bin/CIRI_v2.0.6'
+  find_circdir = '/home/wqj/tools/find_circ'
+  mapsdir = '/home/wqj/miniconda3/envs/tools_in_python3/bin'
+  condadir = '/home/wqj/miniconda3/envs/tools_in_python3'
+  conda2dir = '/home/wqj/miniconda3/envs/tools_in_python2'
+  otherTools = "$baseDir/otherTools"
+
+  //files of DE
+  designfile=''
+  comparefile=''
+
+  singleEnd = false
+
+  help = false
+  igenomes_base = "./iGenomes"
+  tracedir = "${params.outdir}/pipeline_info"
+  clusterOptions = false
+  awsqueue = false
+  awsregion = 'eu-west-1'
+
+}
+// Capture exit codes from upstream processes when piping
+process.shell = ['/bin/bash', '-euo', 'pipefail']
+
+timeline {
+  enabled = true
+  file = "${params.tracedir}/nf-core/cirpipe_timeline.html"
+}
+report {
+  enabled = true
+  file = "${params.tracedir}/nf-core/cirpipe_report.html"
+}
+trace {
+  enabled = true
+  file = "${params.tracedir}/nf-core/cirpipe_trace.txt"
+}
+dag {
+  enabled = true
+  file = "${params.tracedir}/nf-core/cirpipe_dag.svg"
+}
+
+manifest {
+  name = 'nf-core/cirpipe'
+  author = 'Qi Zhao(zhaoqi@sysucc.org.cn), Qijin Wei(513848731@qq.com)'
+  homePage = 'https://github.com/likelet/cirpipe'
+  description = 'cirRNA analysis pipe'
+  mainScript = 'main.nf'
+  nextflowVersion = '>=0.32.0'
+  version = '1.0dev'
+}
+```
+
+## Parameters 
+> Those parameters would cover the setting from `nextflow.config` file
+* Mandatory(plz configure those options in *nextflow.config* or *docker.config* file)
+
+| Name | Example/Default value | Description |
+|-----------|--------------:|-------------|
+|--redir | `/data1/wqj/database/reference` | the folder containing all reference files and index |
+|--reads | `./*{1,2}.fq.gz` | input raw paired reads |
+|--readssingleEnd | `*.fastq.gz` | input raw single end reads |
+|--designfile     | `FALSE` | a txt file that stored experimental design information, plz see details from `--designfile` section above |
+|--comparefile     | `FALSE` | a txt file that stored experimental compare information, plz see details from `--comparefile` section above |
+
+* References
+
+| Name | Required | Description |
+|-----------|--------------|-------------|
+|--starindex/--bowtie2index/--bwaindex/--segindex/--bowtieindex/--refmapsplice  | `-`| Path to STAR/bowtie2/segemehl/bowtie/bwa/mapsplice index(required if not set in config file)  |
+|--genomefile  | `-` | Path to Fasta reference(required if not set in config file)|
+|--gtffile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [gencode.v25.annotation.gtf]|
+|--bedfile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [gencode.v25.annotation.bed]|
+|--annotationfile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [g38_gencode.txt]|
+
+* software and special environment path (should not setting when using docker )
+
+| Name | Required | Description |  
+|-----------|--------------|-------------|  
+|--ciridir  | `-` | Home folder of ciri installed location |
+|--find_circdir  | `-` | Home folder of find_circ installed location |
+|--mapsdir  | `-` | Home folder of mapsplice installed location |
+|--condadir  | `-` | Home folder of conda environment with python3.6 location |
+|--conda2dir  | `-` | Home folder of conda environment with python2.7 location |
+
+* Optional
+
+| Name | Default value | Description |
+|-----------|--------------|-------------|
+|--singleEnd  | `false` | specify that the reads are single ended  |
+|--merge | `true` | merge the different matrixes produce by different tools|
+|--selectTools     | `1,2,3,4,5` | specify which tools should be use. `1` for circexplorer2, `2` for ciri, `3` for find_circ, `4` for mapsplice, `5` for segemehl  |
+|--outdir |  `./Result` | the output directory of the results|
