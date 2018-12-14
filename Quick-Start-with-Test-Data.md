@@ -11,10 +11,21 @@ tar -xvzf testdata.tar.gz
 cd testdata
 ```
 
-## Step 2. Get the lastest circPipe
+## Step 2. Install NextFlow
+```bash
+curl -fsSL get.nextflow.io | bash
+mv nextflow ~/bin/
 ```
- git clone https://github.com/likelet/circPipe.git
+
+## Step 3. Get the lastest circPipe
 ```
+mkdir -p ~/my-pipelines/
+git clone https://github.com/likelet/circPipe.git
+cd ~/my_data/
+nextflow run ~/my-pipelines/circPipe
+```
+## Step 4. Pipeline configuration
+By default, the circPipe runs with the `standard` configuration profile[`conf/base.config`](../conf/base.config).
 
 ## Step 3. Run the analysis command
 ```
