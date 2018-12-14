@@ -1,3 +1,44 @@
+## Parameters 
+> Those parameters would cover the setting from `nextflow.config` file
+* Mandatory(plz configure those options in *nextflow.config* or *docker.config* file)
+
+| Name | Example/Default value | Description |
+|-----------|--------------:|-------------|
+|--redir | `/data1/wqj/database/reference` | the folder containing all reference files and index |
+|--reads | `./*{1,2}.fq.gz` | input raw paired reads |
+|--readssingleEnd | `*.fastq.gz` | input raw single end reads |
+|--designfile     | `FALSE` | a txt file that stored experimental design information, plz see details from `--designfile` section above |
+|--comparefile     | `FALSE` | a txt file that stored experimental compare information, plz see details from `--comparefile` section above |
+
+* References
+
+| Name | Required | Description |
+|-----------|--------------|-------------|
+|--starindex/--bowtie2index/--bwaindex/--segindex/--bowtieindex/--refmapsplice  | `-`| Path to STAR/bowtie2/segemehl/bowtie/bwa/mapsplice index(required if not set in config file)  |
+|--genomefile  | `-` | Path to Fasta reference(required if not set in config file)|
+|--gtffile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [gencode.v25.annotation.gtf]|
+|--bedfile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [gencode.v25.annotation.bed]|
+|--annotationfile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [g38_gencode.txt]|
+
+* software and special environment path (should not setting when using docker )
+
+| Name | Required | Description |  
+|-----------|--------------|-------------|  
+|--ciridir  | `-` | Home folder of ciri installed location |
+|--find_circdir  | `-` | Home folder of find_circ installed location |
+|--mapsdir  | `-` | Home folder of mapsplice installed location |
+|--condadir  | `-` | Home folder of conda environment with python3.6 location |
+|--conda2dir  | `-` | Home folder of conda environment with python2.7 location |
+
+* Optional
+
+| Name | Default value | Description |
+|-----------|--------------|-------------|
+|--singleEnd  | `false` | specify that the reads are single ended  |
+|--merge | `true` | merge the different matrixes produce by different tools|
+|--selectTools     | `1,2,3,4,5` | specify which tools should be use. `1` for circexplorer2, `2` for ciri, `3` for find_circ, `4` for mapsplice, `5` for segemehl  |
+|--outdir |  `./Result` | the output directory of the results|
+
 # Parameters 
 
 * `--reads`  
@@ -193,43 +234,4 @@ manifest {
 }
 ```
 
-## Parameters 
-> Those parameters would cover the setting from `nextflow.config` file
-* Mandatory(plz configure those options in *nextflow.config* or *docker.config* file)
 
-| Name | Example/Default value | Description |
-|-----------|--------------:|-------------|
-|--redir | `/data1/wqj/database/reference` | the folder containing all reference files and index |
-|--reads | `./*{1,2}.fq.gz` | input raw paired reads |
-|--readssingleEnd | `*.fastq.gz` | input raw single end reads |
-|--designfile     | `FALSE` | a txt file that stored experimental design information, plz see details from `--designfile` section above |
-|--comparefile     | `FALSE` | a txt file that stored experimental compare information, plz see details from `--comparefile` section above |
-
-* References
-
-| Name | Required | Description |
-|-----------|--------------|-------------|
-|--starindex/--bowtie2index/--bwaindex/--segindex/--bowtieindex/--refmapsplice  | `-`| Path to STAR/bowtie2/segemehl/bowtie/bwa/mapsplice index(required if not set in config file)  |
-|--genomefile  | `-` | Path to Fasta reference(required if not set in config file)|
-|--gtffile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [gencode.v25.annotation.gtf]|
-|--bedfile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [gencode.v25.annotation.bed]|
-|--annotationfile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [g38_gencode.txt]|
-
-* software and special environment path (should not setting when using docker )
-
-| Name | Required | Description |  
-|-----------|--------------|-------------|  
-|--ciridir  | `-` | Home folder of ciri installed location |
-|--find_circdir  | `-` | Home folder of find_circ installed location |
-|--mapsdir  | `-` | Home folder of mapsplice installed location |
-|--condadir  | `-` | Home folder of conda environment with python3.6 location |
-|--conda2dir  | `-` | Home folder of conda environment with python2.7 location |
-
-* Optional
-
-| Name | Default value | Description |
-|-----------|--------------|-------------|
-|--singleEnd  | `false` | specify that the reads are single ended  |
-|--merge | `true` | merge the different matrixes produce by different tools|
-|--selectTools     | `1,2,3,4,5` | specify which tools should be use. `1` for circexplorer2, `2` for ciri, `3` for find_circ, `4` for mapsplice, `5` for segemehl  |
-|--outdir |  `./Result` | the output directory of the results|
