@@ -19,7 +19,7 @@ cd testdata
 ## Step 3. Run the analysis command
 ```
 #(Make sure all the config files have got ready as our pipeline demand)
- nextflow main.nf
+ nextflow -c nextflow.config main.nf
 ```
 
 ## Result content(expected result)
