@@ -2,144 +2,168 @@
 
 `Result` folder under current path(default) or output_folder set by user. A typical structure of `Result` is follows:
 
-        Result/
-            ├── pipeline_fastp
-            │   ├── sample_fastpreport.html
-            │   └── multiqc_report.html
-            ├── pipeline_tools
-            │   ├── pipeline_star
-            │   │   └── satr_sample_Chimeric.out.junction
-            │   ├── pipeline_circexplorer2
-            │   │   ├── CIRCexplorer2_sample_circularRNA_known.txt
-            │   │   └── sample_modify_circexplorer2.candidates.bed
-            │   ├── pipeline_bwa
-            │   │   └── bwa_sample.mem.sam
-            │   ├── pipeline_ciri
-            │   │   ├── CIRI_sample.txt
-            │   │   └── sample_modify_ciri.candidates.bed
-            │   ├── pipeline_bowtie2
-            │   │   └── bowtie2_unmapped_sample.bam
-            │   ├── pipeline_find_circ
-            │   │   ├── find_circ_sample_splice_sites.bed
-            │   │   └── sample_modify_find_circ.candidates.bed
-            │   ├── pipeline_mapsplice
-            │   │   ├── sample_mapsplice.log
-            │   │   ├── sample_modify_mapsplice.candidates.bed
-            │   │   └── output_mapsplice_sample
-            │   │       ├── alignments.sam
-            │   │       └── circular_RNAs.txt
-            │   └── pipeline_segemehl
-            │       ├── segemehl_sample_splicesites.bed
-            │       └── sample_modify_segemehl.candidates.bed
-            ├── LncReporter
-            │   ├── Differential_Expression_analysis.csv
-            │   └── Report.html
-            ├── Quantification
-            │   ├── kallisto.count.txt
-            │   └── kallisto.tpm.txt
-            └── Star_alignment
-                ├── STAR_N1141
-                │   ├── N1141Aligned.sortedByCoord.out.bam
-                │   ├── N1141Log.final.out
-                │   ├── N1141Log.out
-                │   ├── N1141Log.progress.out
-                │   └── N1141SJ.out.tab
-                └── STAR_N1177
-                    ├── N1177Aligned.sortedByCoord.out.bam
-                    ├── N1177Log.final.out
-                    ├── N1177Log.out
-                    ├── N1177Log.progress.out
-                    └── N1177SJ.out.tab
+    Result
+    ├── Alignment
+    │   ├── Bowtie2
+    │   │   └── bowtie2_unmapped_S483_T_chrX_R.bam
+    │   ├── BWA
+    │   │   └── bwa_S483_T_chrX_R.mem.sam
+    │   └── STAR
+    │       └── star_S483_T_chrX_R_Chimeric.out.junction
+    ├── circRNA_Identification
+    │   ├── CIRCexplorer2
+    │   │   ├── circexplorer2_merge.matrix
+    │   │   ├── CIRCexplorer2_S483_T_chrX_R_circularRNA_known.txt
+    │   │   └── S483_T_chrX_R_modify_circexplorer2.candidates.bed
+    │   ├── CIRI
+    │   │   ├── ciri_merge.matrix
+    │   │   ├── CIRI_S483_T_chrX_R.txt
+    │   │   └── S483_T_chrX_R_modify_ciri.candidates.bed
+    │   ├── Find_circ
+    │   │   ├── find_circ_merge.matrix
+    │   │   ├── find_circ_S483_T_chrX_R_splice_sites.bed
+    │   │   └── S483_T_chrX_R_modify_finc_circ.candidates.bed
+    │   ├── Mapsplice
+    │   │   ├── mapsplice_merge.matrix
+    │   │   ├── output_mapsplice_S483_T_chrX_R
+    │   │   │   ├── alignments.sam
+    │   │   │   ├── circular_RNAs.txt
+    │   │   │   ├── deletions.txt
+    │   │   │   ├── fusions_candidates.txt
+    │   │   │   ├── fusions_not_well_annotated.txt
+    │   │   │   ├── fusions_raw.txt
+    │   │   │   ├── fusions_well_annotated.txt
+    │   │   │   ├── insertions.txt
+    │   │   │   ├── junctions.txt
+    │   │   │   ├── logs
+    │   │   │   │   ├── add_fusion_strand_consistent.err
+    │   │   │   │   ├── add_fusion_strand_consistent.log
+    │   │   │   │   ├── alignment_handler_fusion.err
+    │   │   │   │   ├── alignment_handler_fusion.log
+    │   │   │   │   ├── alignment_handler_remap.err
+    │   │   │   │   ├── alignment_handler_remap.log
+    │   │   │   │   ├── anchor_bowtie.err
+    │   │   │   │   ├── anchor_bowtie.log
+    │   │   │   │   ├── annotate_fusion.log
+    │   │   │   │   ├── best_junction_semi_non_canon_remained_ROC.log
+    │   │   │   │   ├── bowtie_build.log
+    │   │   │   │   ├── bowtie_refnames
+    │   │   │   │   ├── check_reads_format.log
+    │   │   │   │   ├── collectstats.log
+    │   │   │   │   ├── FilterFusionByNormalPaired.log
+    │   │   │   │   ├── FilterFusionSamByFusionJunc.log
+    │   │   │   │   ├── filterremappedfusion.log
+    │   │   │   │   ├── fusion_junc_db.log
+    │   │   │   │   ├── fusionsam2junc_original_fusion_junction.log
+    │   │   │   │   ├── fusionsam2junc_remapped_fusion_junction.log
+    │   │   │   │   ├── fusion_unmapped.1_2sam.log
+    │   │   │   │   ├── fusion_unmapped.2_2sam.log
+    │   │   │   │   ├── gtf2genetab.log
+    │   │   │   │   ├── junc_db.log
+    │   │   │   │   ├── load_fusion_chrom_seq_std.log
+    │   │   │   │   ├── load_fusion_chrom_seq_std_long_seq.log
+    │   │   │   │   ├── long_fusion_seq_bowtie.err
+    │   │   │   │   ├── long_fusion_seq_bowtie.log
+    │   │   │   │   ├── mapsplice_fusion.log
+    │   │   │   │   ├── mapsplice_fusion_original.log
+    │   │   │   │   ├── mapsplice_original.log
+    │   │   │   │   ├── mapsplice_remap.log
+    │   │   │   │   ├── matchfusion2normal.log
+    │   │   │   │   ├── ori.all_junctions_filtered_by_min_mis_lpq.log
+    │   │   │   │   ├── ori.filteroriginalfusion.log
+    │   │   │   │   ├── pair_repeat_reads.err
+    │   │   │   │   ├── pair_repeat_reads.log
+    │   │   │   │   ├── read_chromo_sizes.log
+    │   │   │   │   ├── remap_cluster.log
+    │   │   │   │   ├── remap_parseCluster.log
+    │   │   │   │   ├── sam2junc_ori.all_junctions.log
+    │   │   │   │   ├── SeparateNormalFromFusionJunc.log
+    │   │   │   │   ├── SetUnmappedBitFlag.log
+    │   │   │   │   └── sort_repeat.log
+    │   │   │   └── stats.txt
+    │   │   ├── S483_T_chrX_R_mapsplice.log
+    │   │   └── S483_T_chrX_R_modify_mapsplice.candidates.bed
+    │   └── Segemehl
+    │       ├── S483_T_chrX_R_modify_segemehl.candidates.bed
+    │       ├── segemehl_merge.matrix
+    │       └── segemehl_S483_T_chrX_R_splicesites.bed
+    ├── Combination_Matrix
+    │   ├── all_tools_merge.matrix
+    │   └── final.matrix
+    ├── Annotation
+    │   ├── merge_for_annotation_annote.txt
+    │   ├── merge_venn.png  
+    │   ├── merge_distribution.png 
+    │   ├── merge_spanningtree.png 
+    │   ├── merge_hist.png 
+    │   ├── merge_circos.png 
+    │   └── merge_calculates.pdf
+    ├── DE_Analysis
+    │   ├── merge_volcano.png 
+    │   ├── merge_heatmap1.png 
+    │   ├── merge_heatmap2.png 
+    │   ├── merge_heatmap3.png 
+    │   ├── merge_pca1.png 
+    │   ├── merge_pca2.png
+    │   └── merge_plots.pdf
+    ├── Correlation_Analysis
+    └── QC
+        ├── multiqc_report.html
+        └── S483_T_chrX_R_fastpreport.html
 
-* `QC` stored the Quality control output generated by FastQC or AfterQC software.<br>
-* `Identified_lncRNA` contains all assembled lncRNA and their sequences. *all_lncRNA_for_classifier.gtf* includes both novel and known lncRNA features in [GTF format](http://www.ensembl.org/info/website/upload/gff.html);
-*lncRNA.fa* is all lncRNA sequences in fasta format. *protein_coding.final.gtf* and *protein_coding.fa* are protein coding information extracted from gencode annotation. *final_all.gtf* and *final_all.fa* are combined files for further analysis.<br>
-* `Alignment` are hisat/tophat/STAR aligner standard output<br>
-* `Quantification` are estimated abundance using kallisto. *kallisto.count.txt* stored reads count matrix and *kallisto.tpm.txt* are tpm(Transcripts Per Kilobase Million) matrix.
-* `LncReporter` stored the interactive report file and differential expression matrix generated by LncPipeReporter which wrapped EdgeR.
+* `QC` stored the Quality control output generated by Fastp software.<br>
+* `circRNA_Identification` contains all assembled circRNAs and their sequences. **.candidates.bed* is the standard bed6 format of the known circRNAs;
+**.matrix* is the matrix of all samples gene expression.<br>
+* `Alignment` are BWA/Bowtie2/STAR aligner outputs.<br>
+* `Combination_Matrix` stores the matrix merge from all the selected tools. *final.matrix* stored the expression matrix and *all_tools_merge.matrix* show whether the tools are detected in this gene.<br>
+* `Annoation` stores the information of the circRNAs annotation.<br>
+* `DE_Analysis` stores the information of the circRNAs differential expression.<br>
+* `Correlation_Analysis` stores the information of the circRNAs correlation analysis.<br>
 
 
-**Output directory: `results/QC`**
 
-* `sample_fastqc.html`
-  * FastQC report, containing quality metrics for your untrimmed raw fastq files
-* `zips/sample_fastqc.zip`
-  * zip file containing the FastQC report, tab-delimited data file and plot images
+**Output directory: `Result/QC`**
+
+* `S483_T_chrX_R_fastpreport.html`
+  * Fastp report of raw fastq files
+* `multiqc_report.html`
+  * merge of all Fastp report
 
 
-**Output directory: `results/Combined_annotations`**  
+**Output directory: `Result/Combination_Matrix`**  
 
-* `known.lncRNA.gtf`
-  * known lncRNA gene annotation file from provided `GTF` files, can be stored for further comparison 
-* `gencode_protein_coding.gtf`
-  * known protein coding gene annotation file from provided `GTF` files
-* `*_mod.gtf` (less information )
-  * formatted GTF from the provided `GTF` files by users 
+* `final.matrix`
+  * the expression matrix of all samples 
+* `all_tools_merge.matrix`
+  * the information of whether the tools are detected in this gene
 
-**Output directory: `results/*_alignment`**  
 
-* `*_summary.txt`
-  * alignment summary files generated by aligner such as tophat, hisat2 and STAR. A typical content are as follow:  
-    ```
-    453727 reads; of these:
-      453727 (100.00%) were paired; of these:
-        434333 (95.73%) aligned concordantly 0 times
-        19339 (4.26%) aligned concordantly exactly 1 time
-        55 (0.01%) aligned concordantly >1 times
-        ----
-        434333 pairs aligned concordantly 0 times; of these:
-          279639 (64.38%) aligned discordantly 1 time
-        ----
-        154694 pairs aligned 0 times concordantly or discordantly; of these:
-          309388 mates make up the pairs; of these:
-            4095 (1.32%) aligned 0 times
-            303301 (98.03%) aligned exactly 1 time
-            1992 (0.64%) aligned >1 times
-    99.55% overall alignment rate 
-    ```  
-* `*sort.bam`
-  * alignment result in bam format.    
+**Output directory: `Result/Alignment`**  
+
+* `*.bam`
+  * alignment result in bam format.  
+* `*.sam`
+  * alignment result in sam format.   
+
       
-**Output directory: `results/Identified_lncRNA`**  
+**Output directory: `Result/circRNA_Identification`**  
 
-* `*all_lncRNA_for_classifier.gtf `
-  * A final identified lncRNA `GTF` that contains both known lncRNA and novel lncRNAs. It also includes the lncRNA relative position to the nearest genes.   
+* `*.candidates.bed `
+  * the standard bed6 format of the known circRNAs.  
   
-* `final_all.gtf `
-  * A `GTF` that contains both  lncRNA and protein coding RNA. It includes the lncRNA relative position to the nearest genes. 
-       
-* `lncRNA.fa `
-  * All lncRNA sequences in `fasta` format   
-  
-* `protein_coding.fa`
-  * All protein sequences in `fasta` format     
-  
-* `final_all.fa`
-  * All protein + lncRNA sequences in `fasta` format     
-   
-* `lncRNA_classification.txt`
-  * A detailed classification of all lncRNAs according to their coordinate in the chromosome. A detailed illustration of the lncRNA class  are shown below  
-   ![image](img/classification.svg)  
-   
-* `lncRNA.mapping.file`
-  * In the output file, we renamed all lncRNA according their nearest gene for both known and new identified genes. This file contains the name map information between changed name and origin name of the known lncRNAs.
-     
+* `*.matrix `
+  * the matrix of all samples gene expression of the specific pipelines. 
 
    
-**Output directory: `results/LncPipeReports`**  
+**Output directory: `Result/Annoation`**  
 
-  * LncPipeReporter generated report, plz open the reporter.html directly.   
+  * the information of the circRNAs annotation.   
   
-**Output directory: `results/Merged_assemblies`** 
- 
- * `merged.gtf `
-   * Initial merged GTF by merge assemblies from individual sample. Can be used as input of `--merged_gtf` parameter 
+**Output directory: `Result/DE_Analysis`** 
+
+  * the information of the circRNAs differential expression.   
       
-**Output directory: `results/Quantification`**  
+**Output directory: `Result/Correlation_Analysis`**  
 
-* `kallisto.count.txt `
-   * reads count matrix at gene level with each line represent a gene and each column represent a sample. NOTE: The second column recorded the gene type, e.g. `proten_coding` or `known` lncRNA or `novel` lncRNA that were not included in the provided gtf 
-      
-* `kallisto.tpm.txt`
-   * expression matrix at gene level in `TPM` format. A detailed explanation of TPM can be found in [here](https://haroldpimentel.wordpress.com/2014/05/08/what-the-fpkm-a-review-rna-seq-expression-units/)
+  * the information of the circRNAs correlation analysis.   
  
