@@ -23,6 +23,6 @@ Use `-with-singularity` and specify the path to the image file:
 ```bash
 nextflow run /path/to/circPipe -with-singularity circPipe.simg
 ```
-Remember to pull updated versions of the singularity image if you update the pipeline.
+Remember to pull updated versions of the singularity image when updating the pipeline.
 
 
