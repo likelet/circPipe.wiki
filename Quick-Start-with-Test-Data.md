@@ -25,7 +25,7 @@ cd ~/my_data/
 nextflow run ~/my-pipelines/circPipe
 ```
 ## Step 4. Pipeline configuration
-By default, the circPipe runs with the `standard` configuration profile[`conf/base.config`](../conf/base.config).
+By default, the circPipe runs with the `standard` configuration profile[`conf/base.config`](https://github.com/likelet/circPipe/blob/master/conf/base.config).
 
 ## Step 3. Run the analysis command
 ```
