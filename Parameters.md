@@ -41,7 +41,7 @@
 
 * `--starindex`  
     
-    path to the STAR index directory.
+    path to the STAR index directory. To build the index, you can use the command such as `STAR --runMode genomeGenerate --runThreadN 1 --genomeDir /home/wqj/test/starindex --genomeFastaFiles /home/wqj/database/circleTest/1.genome/chrX.fa --sjdbGTFfile /home/wqj/database/circleTest/1.genome/gencode.v25.annotation.chrX.gtf --sjdbOverhang 149`
 
 * `--segindex`  
     
