@@ -4,9 +4,7 @@
 
 | Name | Example/Default value | Description |
 |-----------|--------------:|-------------|
-|--redir | `/data1/wqj/database/reference` | the folder containing all reference files and index |
 |--reads | `./*{1,2}.fq.gz` | input raw paired reads |
-|--readssingleEnd | `*.fastq.gz` | input raw single end reads |
 |--designfile     | `FALSE` | a txt file that stored experimental design information, plz see details from `--designfile` section above |
 |--comparefile     | `FALSE` | a txt file that stored experimental compare information, plz see details from `--comparefile` section above |
 
@@ -14,6 +12,7 @@
 
 | Name | Required | Description |
 |-----------|--------------|-------------|
+|--redir | `/data1/wqj/database/reference` | the folder containing all reference files and index |
 |--starindex/--bowtie2index/--bwaindex/--segindex/--bowtieindex/--refmapsplice  | `-`| Path to STAR/bowtie2/segemehl/bowtie/bwa/mapsplice index(required if not set in config file)  |
 |--genomefile  | `-` | Path to Fasta reference(required if not set in config file)|
 |--gtffile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [gencode.v25.annotation.gtf]|
