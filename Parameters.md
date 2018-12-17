@@ -41,23 +41,23 @@
 
 * `--starindex`  
     
-    path to the STAR index directory. To build the index, you can use the command such as `STAR --runMode genomeGenerate --runThreadN 1 --genomeDir /home/wqj/test/starindex --genomeFastaFiles /home/wqj/database/circleTest/1.genome/chrX.fa --sjdbGTFfile /home/wqj/database/circleTest/1.genome/gencode.v25.annotation.chrX.gtf --sjdbOverhang 149`
+    path to the STAR index directory. To build the index, you can use the command such as `STAR --runMode genomeGenerate --runThreadN 1 --genomeDir /home/wqj/test/starindex --genomeFastaFiles /home/wqj/database/circleTest/1.genome/chrX.fa --sjdbGTFfile /home/wqj/database/circleTest/1.genome/gencode.v25.annotation.chrX.gtf --sjdbOverhang 149`.
 
 * `--segindex`  
     
-    path to the Segemehl index directory
+    path to the Segemehl index directory. To build the index, you can use the command such as `./segemehl.x -d hg19.fa -x hg18.idx`.
 
 * `--bowtie2index`  
     
-    path to the Bowtie2 index directory
+    path to the Bowtie2 index directory. To build the index, you can use the command such as `bowtie2-build -f ../chrX.fa chrX`.
 
 * `--bowtieindex`  
     
-    path to the Bowtie index directory
+    path to the Bowtie index directory. To build the index, you can use the command such as `bowtie-build GENOME.fa GENOME`.
 
 * `--bwaindex`  
     
-    path to the BWA index directory
+    path to the BWA index directory. To build the index, you can use the command such as `bwa index /home/wqj/database/circleTest/1.genome/chrX.fa -p genome`.
 
 * `--designfile`  
     
@@ -73,7 +73,7 @@
 
 * `--genomefile`  
     
-    whole genome reference sequence in `.fa` format for running CIRCexplorer2, CIRI, Segemehl, Find_circ.
+    whole genome reference sequence in `.fa` format for running CIRCexplorer2, CIRI, Segemehl, Find_circ. For example, `genome.fa`. 
 
 * `--annotationfile`  
     
@@ -85,11 +85,11 @@
 
 * `--refmapsplice`  
     
-    path to the reference files for Mapsplice directory
+    path to the reference files for Mapsplice directory.
 
 * `--refdir`  
     
-    path to the directory including all reference genome files
+    path to the directory including all reference genome files and indexes files.
 
 * `--singleEnd`  
     
@@ -97,7 +97,7 @@
 
 * `--separate`  
     
-    `true` when each selected pipelines producing its own results, default `true` 
+    `true` when each selected pipelines producing its own results, default `false` 
      
 * `--merge`   
 
