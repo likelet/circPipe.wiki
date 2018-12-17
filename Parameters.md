@@ -1,14 +1,26 @@
 ## Parameters 
-> Those parameters would cover the setting from `nextflow.config` file
-* Mandatory(plz configure those options in *nextflow.config* or *docker.config* file)
+> Those parameters would cover the setting from `nextflow.config` file .  
+
+- [Parameters](#parameters)
+    + [Mandatory](#mandatory)
+    + [Configuration .](#configuration-)
+    + [Optional](#optional)
+    + [Detailed instruction of parameters](#detailed-instruction-of-parameters)
+- [Configuration](#configuration)
+
+#### Mandatory   
+
+> (plz configure those options in *nextflow.config* or *docker.config* file) .  
+
 
 | Name | Example/Default value | Description |
 |-----------|--------------:|-------------|
 |--reads | `./*{1,2}.fq.gz` | input raw paired reads |
 |--designfile     | `FALSE` | a txt file that stored experimental design information, plz see details from `--designfile` section above |
-|--comparefile     | `FALSE` | a txt file that stored experimental compare information, plz see details from `--comparefile` section above |
+|--comparefile     | `FALSE` | a txt file that stored experimental compare information, plz see details from `--comparefile` section above | . 
 
-* Configuration(paths to references, softwares and special environments. Only need to be set at the first time you run the pipeline.)
+#### Configuration .   
+> (paths to references, softwares and special environments. Only need to be set at the first time you run the pipeline.)  
 
 | Name | Required | Description |
 |-----------|--------------|-------------|
@@ -17,10 +29,11 @@
 |--genomefile  | `-` | Path to Fasta reference(required if not set in config file)|
 |--gtffile/--bedfile/--annotationfile  | `-` |Different annotation files from GENCODE database for annotating circRNAs. e.g. [gencode.v25.annotation.gtf]/[gencode.v25.annotation.bed]/[g38_gencode.txt]|
 |--ciridir/--find_circdir/--mapsdir  | `-` | Home folder of ciri/find_circ/mapsplice installed location |
-|--condadir/--conda2dir  | `-` | Home folder of conda environment with python3.6/python2.7 location |
+|--condadir/--conda2dir  | `-` | Home folder of conda environment with python3.6/python2.7 location | . 
 
-* Optional
+#### Optional  
 
+ 
 | Name | Default value | Description |
 |-----------|--------------|-------------|
 |--singleEnd  | `false` | specify that the reads are single ended  |
@@ -29,7 +42,8 @@
 |--selectTools     | `1,2,3,4,5` | specify which tools should be use. `1` for circexplorer2, `2` for ciri, `3` for find_circ, `4` for mapsplice, `5` for segemehl  |
 |--outdir |  `./Result` | the output directory of the results|
 
-# Parameters 
+#### Detailed instruction of parameters    
+
 
 * `--reads`  
     
