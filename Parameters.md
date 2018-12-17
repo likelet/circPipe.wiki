@@ -8,26 +8,16 @@
 |--designfile     | `FALSE` | a txt file that stored experimental design information, plz see details from `--designfile` section above |
 |--comparefile     | `FALSE` | a txt file that stored experimental compare information, plz see details from `--comparefile` section above |
 
-* References
+* Configuration(paths to references, softwares and special environments. Only need to be set at the first time you run the pipeline.)
 
 | Name | Required | Description |
 |-----------|--------------|-------------|
 |--redir | `/data1/wqj/database/reference` | the folder containing all reference files and index |
 |--starindex/--bowtie2index/--bwaindex/--segindex/--bowtieindex/--refmapsplice  | `-`| Path to STAR/bowtie2/segemehl/bowtie/bwa/mapsplice index(required if not set in config file)  |
 |--genomefile  | `-` | Path to Fasta reference(required if not set in config file)|
-|--gtffile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [gencode.v25.annotation.gtf]|
-|--bedfile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [gencode.v25.annotation.bed]|
-|--annotationfile  | `-` | An annotation file from GENCODE database for annotating circRNAs(required if not set in config file). e.g. [g38_gencode.txt]|
-
-* software and special environment path (should not setting when using docker )
-
-| Name | Required | Description |  
-|-----------|--------------|-------------|  
-|--ciridir  | `-` | Home folder of ciri installed location |
-|--find_circdir  | `-` | Home folder of find_circ installed location |
-|--mapsdir  | `-` | Home folder of mapsplice installed location |
-|--condadir  | `-` | Home folder of conda environment with python3.6 location |
-|--conda2dir  | `-` | Home folder of conda environment with python2.7 location |
+|--gtffile/--bedfile/--annotationfile  | `-` |Different annotation files from GENCODE database for annotating circRNAs. e.g. [gencode.v25.annotation.gtf]/[gencode.v25.annotation.bed]/[g38_gencode.txt]|
+|--ciridir/--find_circdir/--mapsdir  | `-` | Home folder of ciri/find_circ/mapsplice installed location |
+|--condadir/--conda2dir  | `-` | Home folder of conda environment with python3.6/python2.7 location |
 
 * Optional
 
@@ -35,6 +25,7 @@
 |-----------|--------------|-------------|
 |--singleEnd  | `false` | specify that the reads are single ended  |
 |--merge | `true` | merge the different matrixes produce by different tools|
+|--separate | `false` | analysis the results separately|
 |--selectTools     | `1,2,3,4,5` | specify which tools should be use. `1` for circexplorer2, `2` for ciri, `3` for find_circ, `4` for mapsplice, `5` for segemehl  |
 |--outdir |  `./Result` | the output directory of the results|
 
@@ -43,10 +34,6 @@
 * `--reads`  
     
     suffix of your raw reads file. For example, `*_{1,2}.fq.gz` for paired end reads file `sampleA_1.fq.gz` and `sampleA_2.fq.gz `  
-    
-* `--readssingleEnd`  
-    
-    suffix of your raw reads file. For example, `*.fq.gz` for single end reads file `sampleA.fq.gz` and `sampleB.fq.gz `  
     
 * `--outdir`  
     
@@ -154,7 +141,7 @@ params {
   tophat = false
   autocirc = false
   selectAll = false
-  separate = true
+  separate = false
   merge = true
   selectTools = '1,2,3,4,5'
 
