@@ -41,7 +41,7 @@
 
 * `--starindex`  
     
-    path to the STAR index directory
+    path to the STAR index directory.
 
 * `--segindex`  
     
