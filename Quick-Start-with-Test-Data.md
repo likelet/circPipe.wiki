@@ -34,7 +34,7 @@ By default, the circPipe runs with the `standard` configuration profile[`conf/ba
 ```
 
 ## Result content(expected result)
-[`Output inteprate`](../Output-inteprate)
+[`Output inteprate`](https://github.com/likelet/circPipe/wiki/Output-inteprate)
 
 
 ## Run information
