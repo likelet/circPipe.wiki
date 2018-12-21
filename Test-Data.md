@@ -38,17 +38,17 @@ NOTE: A full packaged test data set can be downloaded from http://cancerbio.info
 * `design.file` store the exprimental design for performing comparision   
 
 ```
-				sample_id	Type
-				Normal_sample1	Normal
-				Normal_sample2	Normal
-				Normal_sample3	Normal
-				Normal_sample4	Normal
-				Normal_sample5	Normal
-				Tumor_sample1	Tumor
-				Tumor_sample2	Tumor
-				Tumor_sample3	Tumor
-				Tumor_sample4	Tumor
-				Tumor_sample5	Tumor
+				Sample_id	Type
+				Normal_S1	Normal
+				Normal_S2	Normal
+				Normal_S3	Normal
+				Normal_S4	Normal
+				Normal_S5	Normal
+				Tumor_S1	Tumor
+				Tumor_S2	Tumor
+				Tumor_S3	Tumor
+				Tumor_S4	Tumor
+				Tumor_S5	Tumor
 
 ```  
 * `Fastq` folder contains paired, compressed fastq files, also known as raw reads.   
