@@ -3,7 +3,7 @@
 
 - [Parameters](#parameters)
     + [Mandatory](#mandatory)
-    + [Configuration .](#configuration-)
+    + [Configuration](#configuration)
     + [Optional](#optional)
     + [Detailed instruction of parameters](#detailed-instruction-of-parameters)
 - [Configuration](#configuration)
