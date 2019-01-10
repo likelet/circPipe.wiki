@@ -8,6 +8,7 @@
       - [3.1) Software deps: Docker](#31--software-deps--docker)
       - [3.2) Software deps: Singularity](#32--software-deps--singularity)
       - [3.3) Software deps: conda](#33--software-deps--conda) 
+  * [4) Install Software Manually](#1--install-nextflow)
 
 
 ## 1) Install NextFlow
