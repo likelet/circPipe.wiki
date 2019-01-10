@@ -7,31 +7,35 @@ NOTE: A full packaged test data set can be downloaded from http://cancerbio.info
 
 
 ```
-			├── design.file
-			├── Fastq
-			│   ├── Normal_sample1_1.fastq.gz
-			│   ├── Normal_sample1_2.fastq.gz
-			│   ├── Normal_sample2_1.fastq.gz
-			│   ├── Normal_sample2_2.fastq.gz
-			│   ├── Normal_sample3_1.fastq.gz
-			│   ├── Normal_sample3_2.fastq.gz
-			│   ├── Normal_sample4_1.fastq.gz
-			│   ├── Normal_sample4_2.fastq.gz
-			│   ├── Normal_sample5_1.fastq.gz
-			│   ├── Normal_sample5_2.fastq.gz
-			│   ├── Tumor_sample1_1.fastq.gz
-			│   ├── Tumor_sample1_2.fastq.gz
-			│   ├── Tumor_sample2_1.fastq.gz
-			│   ├── Tumor_sample2_2.fastq.gz
-			│   ├── Tumor_sample3_1.fastq.gz
-			│   ├── Tumor_sample3_2.fastq.gz
-			│   ├── Tumor_sample4_1.fastq.gz
-			│   ├── Tumor_sample4_2.fastq.gz
-			│   ├── Tumor_sample5_1.fastq.gz
-			│   └── Tumor_sample5_2.fastq.gz
-			└── Genome
-			    ├── chr22.fa
-			    └── gencode_chr22.v25.annotation.gtf
+├── compare.file
+├── design.file
+├── Fastq
+│   ├── Normal_S1_1.fq.gz
+│   ├── Normal_S1_2.fq.gz
+│   ├── Normal_S2_1.fq.gz
+│   ├── Normal_S2_2.fq.gz
+│   ├── Normal_S3_1.fq.gz
+│   ├── Normal_S3_2.fq.gz
+│   ├── Normal_S4_1.fq.gz
+│   ├── Normal_S4_2.fq.gz
+│   ├── Normal_S5_1.fq.gz
+│   ├── Normal_S5_2.fq.gz
+│   ├── Tumor_S1_1.fq.gz
+│   ├── Tumor_S1_2.fq.gz
+│   ├── Tumor_S2_1.fq.gz
+│   ├── Tumor_S2_2.fq.gz
+│   ├── Tumor_S3_1.fq.gz
+│   ├── Tumor_S3_2.fq.gz
+│   ├── Tumor_S4_1.fq.gz
+│   ├── Tumor_S4_2.fq.gz
+│   ├── Tumor_S5_1.fq.gz
+│   └── Tumor_S5_2.fq.gz
+├── gencode.rsem.fpkm_m6Astatus_11_29.mat
+└── Genome
+    ├── chr2.fa
+    ├── gencode_chr2.v25.annotation.bed
+    ├── gencode_chr2.v25.annotation.gtf
+    └── hg38_chr2_gencode.txt
 
 ```  
       
@@ -51,6 +55,14 @@ NOTE: A full packaged test data set can be downloaded from http://cancerbio.info
 				Tumor_S5	Tumor
 
 ```  
+
+* `compare.file` store the DE analysis comparision order
+```
+Tumor_vs_Normal
+```
+
+* `gencode.rsem.fpkm_m6Astatus_11_29.mat` is the mRNA expression matrix   
+
 * `Fastq` folder contains paired, compressed fastq files, also known as raw reads.   
 
 * `Genome` folder contains several files explained below:  
@@ -58,3 +70,7 @@ NOTE: A full packaged test data set can be downloaded from http://cancerbio.info
      * `chr22.fa` genome reference of chromosome 22 with fasta format.  
 
      * `gencode_chr22.v25.annotation.gtf` GTP files grepped from [GENCODE](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_27/gencode.v27.annotation.gtf.gz)
+
+     * `gencode_chr22.v25.annotation.bed` GTP files grepped from [GENCODE]
+
+     * `hg38_chr2_gencode.txt` annotation files of chromosome 22
