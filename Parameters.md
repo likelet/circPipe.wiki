@@ -20,27 +20,27 @@
 |--comparefile     | `FALSE` | a txt file that stored experimental compare information, plz see details from `--comparefile` section above | . 
 
 #### Configuration   
-> (paths to references, softwares and special environments. Only need to be set at the first time you run the pipeline.)  
+> (paths to references, softwares and special environments. Only need to be set at the first time you run the pipeline) . 
 
 | Name | Example/Default value | Description |
 |-----------|--------------|-------------|
 |--redir | `/path/to/refdir` | the folder containing all reference files and index |
 |--genomefile  | `path/to/refdir/chr2.fa` | Path to Fasta reference(required if not set in config file)|
 |--gtffile/--bedfile/--annotationfile  | `path/to/refdir/hg38_gencode.txt` |Different annotation files from GENCODE database for annotating circRNAs. e.g. [gencode.v25.annotation.gtf]/[gencode.v25.annotation.bed]/[hg38_gencode.txt]|
-|--ciridir/--find_circdir/--mapsdir  | `/path/to/tools/directory` | Home folder of ciri/find_circ/mapsplice installed location |
-|--condadir/--conda2dir  | `/path/to/miniconda/envs/directory` | Home folder of conda environment with python3.6/python2.7 location | . 
+|--ciridir/--find_circdir/--mapsdir/--knifedir  | `/path/to/tools/directory` | Home folder of ciri/find_circ/mapsplice/knife installed location | . 
 
 #### Optional  
 
  
 | Name | Default value | Description |
 |-----------|--------------|-------------|
-|--starindex/--bowtie2index/--bwaindex/--segindex/--bowtieindex/--refmapsplice  | `-`| Path to STAR/bowtie2/segemehl/bowtie/bwa/mapsplice index. If not set, the pipeline will create the index itself.  |
+|--starindex/--bowtie2index/--bwaindex/--segindex/--bowtieindex/--refmapsplice/--knifeindex  | `-`| Path to STAR/bowtie2/segemehl/bowtie/bwa/mapsplice/knife index. If not set, the pipeline will create the index itself.  |
 |--singleEnd  | `false` | specify that the reads are single ended  |
-|--merge | `true` | merge the different matrixes produce by different tools|
+|--merge | `true` | merge the different matrixes produce by different tools and draw the venn graph|
 |--separate | `false` | annotate the results separately|
-|--selectTools     | `1,2,3,4,5` | specify which tools should be use. `1` for circexplorer2, `2` for ciri, `3` for find_circ, `4` for mapsplice, `5` for segemehl  |
+|--selectTools     | `1` | specify which tools should be use. `1` for circexplorer2, `2` for ciri, `3` for find_circ, `4` for mapsplice, `5` for segemehl, `6` for knife. For example, you can set `1,2,3,4,5` for running five tools in the same time. |
 |--outdir |  `./Result` | the output directory of the results|
+|--mRNA |  `path/to/gencode.rsem.fpkm_m6Astatus_11_29.mat` | Path to the mRNA expression matrix. Only need to be set when you want to do the correlation.|
 
 #### Detailed instruction of parameters    
 
@@ -73,6 +73,10 @@
     
     path to the BWA index directory. To build the index, you can use the command such as `bwa index /home/wqj/database/circleTest/1.genome/chrX.fa -p genome`.
 
+* `--knifeindex`  
+    
+    path to the KNIFE index directory. To build the index, you can follow the step in README.md in `https://github.com/lindaszabo/KNIFE/tree/master/createJunctionIndex`.
+
 * `--designfile`  
     
     design file  
@@ -80,6 +84,10 @@
 * `--comparefile`  
     
     compare file 
+
+* `--mRNA`  
+    
+    mRNA expression matrix file  
     
 * `--gtffile`  
     
@@ -129,17 +137,13 @@
     
     path to the Mapsplice scripts
 
-* `--condadir`  
+* `--knifedir`  
     
-    path to the environment of python3.6 built by conda
-
-* `--conda2dir`  
-    
-    path to the environment of python2.7 built by conda
+    path to the KNIFE scripts
 
 * `--otherTools`  
     
-    path to the in house scripts
+    path to the in house R,Python,Java scripts
  
 ## Configuration
 As a nextflow-based analysis pipeline, CircPipe allow users edit configure file `nextflow.config` to set the index files and default file path parameters instead of typing them into the command line.
@@ -148,35 +152,33 @@ To configure, please go to `params` line, and set the following information of v
 
 ```groovy
 params {
-        
+
   container = 'likelet/circpipe:latest' // Container slug. Stable releases should specify release tag!
 
   //choose the tools
-  tophat = false
-  autocirc = false
-  selectAll = false
   separate = false
-  merge = true
-  selectTools = '1,2,3,4,5'
+  merge = false
+  selectTools = '6'
 
   //the necessary reference
-  refdir = '/data1/wqj/database/reference'
-  annotationfile = "${params.refdir}/hg38_gencode.txt"
-  genomefile = "${params.refdir}/genome.fa"
-  gtffile = "${params.refdir}/gencode.v25.annotation.gtf"
-  bedfile = "${params.refdir}/gencode.v25.annotation.bed"
-  refmapsplice = "${params.refdir}/refmapsplice"
+  refdir = '/data1/wqj/database/data/testdata/Genome'
+  annotationfile = "${params.refdir}/hg38_chr2_gencode.txt"
+  genomefile = "${params.refdir}/chr2.fa"
+  gtffile = "${params.refdir}/gencode_chr2.v25.annotation.gtf"
+  bedfile = "${params.refdir}/gencode_chr2.v25.annotation.bed"
+  refmapsplice = "${params.refdir}"
+  mRNA = "/data1/wqj/database/data/testdata/gencode.rsem.fpkm_m6Astatus_11_29.mat"
 
   //reads files
   reads = "./*{1,2}.fq.gz"
-  readssingleEnd = "./*.fastq.gz"
 
   //the indexes for tools
-  starindex = "${params.refdir}/starindex"
-  segindex = "${params.refdir}/segindex/genome.idx"
-  bowtie2index = "${params.refdir}/bowtie2index"
-  bowtieindex = "${params.refdir}/bowtieindex"
-  bwaindex = "${params.refdir}/bwaindex"
+  starindex = ""
+  segindex = ""
+  bowtie2index = ""
+  bowtieindex = ""
+  bwaindex = ""
+  knifeindex = ""
 
   //the output directory
   outdir = './Result'
@@ -185,15 +187,16 @@ params {
   ciridir = '/home/wqj/tools/CIRI/bin/CIRI_v2.0.6'
   find_circdir = '/home/wqj/tools/find_circ'
   mapsdir = '/home/wqj/miniconda3/envs/tools_in_python3/bin'
-  condadir = '/home/wqj/miniconda3/envs/tools_in_python3'
-  conda2dir = '/home/wqj/miniconda3/envs/tools_in_python2'
-  otherTools = "$baseDir/otherTools"
+  knifedir = '/home/wqj/tools/KNIFE'
+  otherTools = "$baseDir/bin"
 
   //files of DE
-  designfile=''
-  comparefile=''
+  designfile='/data1/wqj/database/data/testdata/design.file'
+  comparefile='/data1/wqj/database/data/testdata/compare.file'
 
   singleEnd = false
+
+  email = '513848731@qq.com'
 
   help = false
   igenomes_base = "./iGenomes"
