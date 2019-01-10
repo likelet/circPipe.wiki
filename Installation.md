@@ -183,3 +183,4 @@ conda install r-circlize
 conda install r-rcolorbrewer
 conda install r-venndiagram
 ```
+    As to build the different indexex, you can simply download from [igenome](https://support.illumina.com/sequencing/sequencing_software/igenome.html) or using your own genome file and annotation file with the command lines introduced in `Parameter` section.
