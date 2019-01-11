@@ -53,6 +53,10 @@
     
     path to the result output directory  
 
+* `--selectTools`  
+    
+    specify which tools should be use. `1` for circexplorer2, `2` for ciri, `3` for find_circ, `4` for mapsplice, `5` for segemehl, `6` for knife. For example, you can set `--selectTools='1,2,3,4,5'` for running five tools in the same time.
+
 * `--starindex`  
     
     path to the STAR index directory. To build the index, you can use the command such as `STAR --runMode genomeGenerate --runThreadN 1 --genomeDir /home/wqj/test/starindex --genomeFastaFiles /home/wqj/database/circleTest/1.genome/chrX.fa --sjdbGTFfile /home/wqj/database/circleTest/1.genome/gencode.v25.annotation.chrX.gtf --sjdbOverhang 149`.
