@@ -6,7 +6,7 @@
     + [Configuration](#configuration)
     + [Optional](#optional)
     + [Detailed instruction of parameters](#detailed-instruction-of-parameters)
-- [Configuration](#configuration)
+- [Config](#config)
 
 #### Mandatory   
 
@@ -75,7 +75,7 @@
 
 * `--knifeindex`  
     
-    path to the KNIFE index directory. To build the index, you can follow the step in README.md in `https://github.com/lindaszabo/KNIFE/tree/master/createJunctionIndex`.
+    path to the KNIFE index directory. To build the index, you can follow the step in README.md in [https://github.com/lindaszabo/KNIFE/tree/master/createJunctionIndex](https://github.com/lindaszabo/KNIFE/tree/master/createJunctionIndex).
 
 * `--designfile`  
     
@@ -145,7 +145,7 @@
     
     path to the in house R,Python,Java scripts
  
-## Configuration
+## Config
 As a nextflow-based analysis pipeline, CircPipe allow users edit configure file `nextflow.config` to set the index files and default file path parameters instead of typing them into the command line.
 
 To configure, please go to `params` line, and set the following information of various file locations and system environment settings
