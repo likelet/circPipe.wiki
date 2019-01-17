@@ -151,6 +151,7 @@ For [Segemehl](http://www.bioinf.uni-leipzig.de/Software/segemehl/), you should 
 #install the segemehl and dependencies
 source activate tools_in_python3
 conda install segemehl
+conda install samtools
 source deactivate
 ```
 For [CIRI](http://sourceforge.net/projects/ciri), you should follow the commands:
