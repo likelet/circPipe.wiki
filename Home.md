@@ -20,5 +20,5 @@ Choose between workflows by using `--selectTools` or not(default) .
 | cirRNA identification                             | CIRCexplorer2    | CIRI                  | Find_circ             | Mapsplice             | Segemehl              |KNIFE|
 | Data Processing (in house script)            | Python,Java,R    | Python,Java,R         | Python,Java,R         | Python,Java,R         | Python,Java,R         |Python,Java,R         |
 | Differential expression                      | edgeR            | edgeR                 | edgeR                 | edgeR                 | edgeR                 |edgeR|
-| Summary Report                               | MultiQC          | MultiQC               | MultiQC               | MultiQC               | MultiQC               |MultiQC|
+| Summary Report                               | MultiQC+          | MultiQC               | MultiQC               | MultiQC               | MultiQC               |MultiQC|
 
