@@ -13,12 +13,13 @@ Our Pipeline Steps are showed in the below chart.
 CircPipe allows you to run arbitrary pipelines among five pipelines.
 Choose between workflows by using `--selectTools` or not(default) . 
 
-| Step                                         | Pipeline One     | Pipeline Two          | Pipeline Three        | Pipeline Four         | Pipeline Five     |Pipeline Six         | 
-|----------------------------------------------|------------------|-----------------------|-----------------------|-----------------------|-----------------------|---------------------|
-| Raw Data QC                                  | Fastp            | Fastp                 | Fastp                 | Fastp                 | Fastp                 |Fastp|
-| Reads Alignment                              | STAR             | BWA                   | Bowtie2               | -                     | -                     |-|
-| cirRNA identification                             | CIRCexplorer2    | CIRI                  | Find_circ             | Mapsplice             | Segemehl              |KNIFE|
-| Data Processing (in house script)            | Python,Java,R    | Python,Java,R         | Python,Java,R         | Python,Java,R         | Python,Java,R         |Python,Java,R         |
-| Differential expression                      | edgeR            | edgeR                 | edgeR                 | edgeR                 | edgeR                 |edgeR|
-| Summary Report                               | MultiQC+R markdown          | MultiQC+R markdown               | MultiQC+R markdown               | MultiQC+R markdown               | MultiQC+R markdown               |MultiQC+R markdown|
+
+| Step                                         | Pipeline One     | Pipeline Two          | Pipeline Three        | Pipeline Four         | Pipeline Five         |
+|----------------------------------------------|------------------|-----------------------|-----------------------|-----------------------|-----------------------|
+| Raw Data QC                                  | Fastp            | Fastp                 | Fastp                 | Fastp                 | Fastp                 |
+| Reads Alignment                              | STAR             | BWA                   | Bowtie2               | -                     | -                     |
+| Reads counting                               | CIRCexplorer2    | CIRI                  | Find_circ             | Mapsplice             | Segemehl              |
+| Data Processing (in house script)            | Python,Java,R    | Python,Java,R         | Python,Java,R         | Python,Java,R         | Python,Java,R         |
+| Differential expression                      | edgeR            | edgeR                 | edgeR                 | edgeR                 | edgeR                 |
+| Summary Report                               | MultiQC          | MultiQC               | MultiQC               | MultiQC               | MultiQC               |
 
