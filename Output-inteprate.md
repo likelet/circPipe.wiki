@@ -167,3 +167,4 @@
 
   * the information of the circRNAs correlation analysis.   
  
+> not all bed format from the circpipe are 0-based coordinates. `CIRI` and `Mapsplice` outoupt are 1-based but have been transformed into 0-based coordinates for consistency.
