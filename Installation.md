@@ -1,5 +1,5 @@
 # Installation 
-> Adjusted from nf-core
+> Adopted from nf-core
 
 - [Installation](#installation)
   * [1) Install NextFlow](#1--install-nextFlow)
