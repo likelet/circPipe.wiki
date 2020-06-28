@@ -1,9 +1,9 @@
-Welcome to the cirPipe wiki!
-This is a pipeline for circRNAs detecting and analyzing. 
+Welcome to the cirPipe Wiki!
+This is a pipeline for  data exploration of circRNAs. 
 
-Users can import their raw read sequences in fastq format and their expected reference index files as the input files for the pipeline, if users don’t provide the reference index, our pipeline will use the Hg19 index files by default. 
+Our pipeline begins with raw sequencing reads in fastq format. Users can provide reference index files as an input for the pipeline, and Hg19 is the default. 
 
-First, our pipeline will proceed a step of quality control for the input raw reads, the decontaminated reads and the reference index files will be used as the input files for the next step. 
+Our pipeline will proceed a step of quality control for the input raw reads firstly, then the decontaminated reads and reference index files will be used as input files for the next step. 
 
 Our pipeline set in total six kinds of built-in software to detect circRNAs, including circexploere2, Find_circ, Mapsplice, CIRI, Segemehl and KNIFE. Users can choose one, several or all software as their own will. If users didn’t make a choice at the beginning, the pipeline will use all these five software to detect circRNAs by default. 
 
