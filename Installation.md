@@ -37,7 +37,7 @@ The whole pipeline is hosted in github. To install, you'll need to download and 
 
 ```bash
 mkdir -p ~/my-pipelines/
-git clone https://github.com/likelet/cirPipe.git 
+git clone git://github.com/likelet/cirPipe.git 
 cd ~/my_data/
 nextflow run ~/my-pipelines/circPipe
 ```
