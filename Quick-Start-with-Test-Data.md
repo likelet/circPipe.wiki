@@ -6,7 +6,7 @@ Here, we will exhibit step by step the usage of circPipe using our test data in 
 
 ## Step 1. Download the test data set 
 ```
-wegt http://cancerbio.info/pub/circpipe/testdata.tar.gz
+wget http://cancerbio.info/pub/circpipe/testdata.tar.gz
 tar -xvzf testdata.tar.gz
 cd testdata
 ```
